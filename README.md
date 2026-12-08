@@ -41,7 +41,7 @@ Antigravity (Coordinator / Decomposer / Verifier)
 | **`Codex Subagent Mode`** | "使用 Codex Subagent 模式" | Always launches `codex-worker` supervisor subagent card(s) with async wakeup and isolated context. |
 | **`Codex Tool Mode`** | "使用 Codex Tool 模式" | Always calls `codex_*` MCP tools directly from the main agent with zero wrapper overhead. |
 
-> **Scope boundary**: Technical investigation, diagnostics, implementation, and code review — as well as visual assets for documents (whiteboards/boards, SVGs, diagrams, and generated images, fanned out in parallel when creating multiple visuals) — can be delegated to Codex; all human-facing prose (Feishu/Lark/Google Docs body text, standalone human-readable Markdown documents, and web/app text fields) is authored directly by Antigravity.
+> **Scope boundary**: Technical investigation, diagnostics, implementation, and code review — as well as image generation for documents (fanned out in parallel across multiple workers when generating multiple images) — can be delegated to Codex; all human-facing prose (Feishu/Lark/Google Docs body text, standalone human-readable Markdown documents, web/app text fields) and diagramming/whiteboards/SVGs (Feishu/Lark boards, SVGs, architecture diagrams) are authored directly by Antigravity.
 
 ## Prerequisites
 

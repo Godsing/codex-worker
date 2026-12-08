@@ -48,11 +48,11 @@ Mode` auto-routing:
 | **`Codex Subagent Mode`** *("使用 Codex Subagent 模式")* | **Always** dispatch via `invoke_subagent(TypeName="codex-worker")`, even for a single task, so every worker runs as an isolated native Antigravity subagent card with async wakeup and clean main context. | Parallel tasks, long builds, or keeping the main chat responsive & uncluttered |
 | **`Codex Tool Mode`** *("使用 Codex Tool 模式")* | **Always** invoke `codex_*` MCP tools directly from the main agent without spawning a wrapper subagent. | Lowest latency, zero wrapper LLM overhead, or direct fine-grained steering |
 
-## 2. Scope Boundary: Keep Human-Facing Writing on the Main Agent
+## 2. Scope Boundary: Keep Human-Facing Writing & Diagramming on the Main Agent
 
 Even when `Codex Worker Mode` (or `Codex Subagent Mode` / `Codex Tool Mode`) is
-active, **never delegate human-facing writing, prose authoring, or user-facing
-communication to Codex** — Antigravity must author and submit it directly:
+active, **never delegate human-facing writing, prose authoring, or diagramming /
+whiteboard drawing to Codex** — Antigravity must author and draw them directly:
 
 - **Online / collaborative documents**: Feishu/Lark Docs, Google Docs, Notion,
   wikis, etc.
@@ -62,30 +62,29 @@ communication to Codex** — Antigravity must author and submit it directly:
 - **Human-readable text entered into web pages, software UIs, or forms**:
   tickets, form fields, emails, chat messages, PR/issue descriptions, review
   comments, announcements.
+- **Whiteboards, diagrams, and SVGs**: Feishu/Lark boards, Excalidraw/whiteboards,
+  SVGs, Mermaid/architecture diagrams, and charts.
 
-**Clean handoff pattern**: When such documents or UI fields require technical
-facts from a repository or live service, delegate only the **technical
+**Clean handoff pattern**: When such documents, diagrams, or UI fields require
+technical facts from a repository or live service, delegate only the **technical
 investigation / fact-gathering** to Codex (asking for structured technical
-findings), and let **Antigravity synthesize, author, and write/fill the final
-human-facing text**. (Concise inline code comments or docstrings inside code
-changes written by Codex remain fine.)
+findings), and let **Antigravity synthesize, author, and draw/fill the final
+human-facing text and diagrams**. (Concise inline code comments or docstrings
+inside code changes written by Codex remain fine.)
 
-**Delegatable visual & asset exception**: Visual and graphical asset creation
-inside or alongside human-facing documents **can** still be delegated to Codex:
-- Drawing boards / whiteboards (e.g., Feishu/Lark boards), authoring SVGs,
-  diagrams, or charts, or invoking image-generation tools/scripts to produce
-  images for a document.
-- **Parallelize multi-asset generation**: When a document requires multiple
-  boards, SVGs, or generated images, fan out multiple Codex workers **in
-  parallel** (one per asset or cleanly grouped, via `Codex Subagent Mode` or
-  `async_mode: true` + `codex_wait_any`) while Antigravity drafts the prose,
-  then verify the resulting visuals (composition, dimensions, rendering) before
-  embedding them.
-- **Worker parameters for visuals**: Use `sandbox: "workspace-write"` when
-  writing local SVG/image files, set `network_access: true` when calling
-  external board APIs or image-generation tools, and set
-  `lightweight_mode: false` only if Codex's bundled `visualize` or desktop
-  plugins are specifically needed.
+**Delegatable image-generation exception**: **Image generation** (calling
+image-generation tools or scripts to produce raster/illustrative images for a
+document) **can** still be delegated to Codex:
+- **Parallelize multi-image generation**: When a document requires multiple
+  generated images, fan out multiple Codex workers **in parallel** (one per
+  image or cleanly grouped, via `Codex Subagent Mode` or `async_mode: true` +
+  `codex_wait_any`) while Antigravity drafts the prose and draws any
+  boards/SVGs, then Antigravity verifies the generated images (composition,
+  pixel dimensions) before embedding them.
+- **Worker parameters for image generation**: Use `sandbox: "workspace-write"`
+  when saving image files locally, set `network_access: true` when calling
+  image-generation APIs/tools, and keep `lightweight_mode: true` unless Codex's
+  bundled desktop plugins are specifically needed.
 
 ## 3. Automatic Parameter Selection Rules
 
