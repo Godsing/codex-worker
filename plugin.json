@@ -1,0 +1,12 @@
+{
+  "name": "codex-worker",
+  "displayName": "Codex Worker",
+  "version": "0.1.0",
+  "description": "Orchestrate local OpenAI Codex sessions as Antigravity workers and subagents via codex app-server with automatic project, model, reasoning effort, worktree, permission, and persistence control.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate a feature implementation to a Codex worker in the current project and verify its changes",
+    "Run two parallel Codex workers on isolated git worktrees to tackle independent modules",
+    "Ask a read-only Codex worker to review my recent git diff and summarize risks"
+  ]
+}

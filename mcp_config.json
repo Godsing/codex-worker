@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "codex-worker": {
+      "command": "bash",
+      "args": [
+        "${PLUGIN_ROOT}/bin/run-server.sh",
+        "--data-dir",
+        "${PLUGIN_DATA}"
+      ]
+    }
+  }
+}
