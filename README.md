@@ -24,7 +24,7 @@ Antigravity (Coordinator / Decomposer / Verifier)
 ## Features
 
 - **Zero-dependency Python 3.9+ stdlib** implementation (no external `pip install` needed).
-- **Three-tier execution modes & Mode B orchestration**: Quiet on ordinary conversations; when activated ("让 Codex 干活" / "使用 Codex Worker 模式"), Antigravity handles iterative top-down decomposition, multi-round worker dispatch, verification, and reporting across codebase investigation, service diagnostics, coding, and review — while keeping human-facing writing (collaborative docs, human-readable Markdown docs, web/app text fields) on the Antigravity main agent.
+- **Automatic complexity routing + Mode B orchestration**: Bundled `rules/AGENTS.md` automatically activates `Codex Worker Mode` on non-trivial technical tasks (multi-file edits, cross-module investigation, test-fix loops, parallelizable work, or heavy diagnostics) while keeping simple edits, pure Q&A, and human-facing writing on Antigravity; disabling the plugin turns off automatic routing immediately.
 - **Lazy process lifecycle**: `codex app-server` is never spawned until the first Codex tool call, avoiding idle memory/startup cost when the plugin is enabled.
 - **Full session & turn control**: `codex_start_session`, `codex_send_turn`, `codex_wait_turn`, `codex_wait_any` (race multiple concurrent threads), `codex_steer_turn` (mid-flight guidance), `codex_interrupt_turn`, `codex_fork_session`, `codex_read_session`, `codex_list_sessions`.
 - **Dynamic model, reasoning effort & Fast mode**: Select `model`, `effort` (`low`/`medium`/`high`/`xhigh`/`max`/`ultra`), and `fast_mode` (`"priority"`) / `service_tier` at session start or override per turn (`tier_scope: "thread" | "turn"`). Query `codex_list_models` to inspect `supports_fast_mode` and `service_tiers`.
@@ -37,7 +37,7 @@ Antigravity (Coordinator / Decomposer / Verifier)
 
 | Mode | Trigger | Behavior |
 | :--- | :--- | :--- |
-| **`Codex Worker Mode`** | Default entry ("使用 Codex Worker 模式" / "让 Codex 干活") | Auto-routes: uses **Codex Tool Mode** for quick single read-only lookups or short turns, and **Codex Subagent Mode** for parallel or multi-step builds. |
+| **`Codex Worker Mode`** | Auto-triggered on non-trivial tasks via `rules/AGENTS.md` (when plugin is enabled), or explicit ("使用 Codex Worker 模式" / "让 Codex 干活") | Auto-routes: uses **Codex Tool Mode** for quick single read-only lookups or short turns, and **Codex Subagent Mode** for parallel or multi-step builds. |
 | **`Codex Subagent Mode`** | "使用 Codex Subagent 模式" | Always launches `codex-worker` supervisor subagent card(s) with async wakeup and isolated context. |
 | **`Codex Tool Mode`** | "使用 Codex Tool 模式" | Always calls `codex_*` MCP tools directly from the main agent with zero wrapper overhead. |
 
