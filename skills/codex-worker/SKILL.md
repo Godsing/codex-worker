@@ -5,16 +5,23 @@ description: >-
   technical task lifecycle — codebase investigation, service/runtime
   diagnostics, implementation, debugging, and code review — under Codex Worker
   Mode (auto-routing), Codex Subagent Mode (supervised subagent cards), or Codex
-  Tool Mode (direct MCP calls). Human-facing prose and writing stay on the main
-  agent. Never hijack ordinary requests unless Codex delegation is requested.
+  Tool Mode (direct MCP calls). Activates both when requested by the user and
+  automatically on non-trivial technical tasks via the plugin's complexity
+  routing rule. Human-facing prose and writing stay on the main agent.
 ---
 
 # Codex Worker Orchestration (Mode B: Coordinator Mode)
 
-This skill stays **inactive on ordinary conversations**. Once the user activates
-Codex delegation for a task or conversation (e.g., "让 Codex 干活", "使用 Codex
-Worker 模式", "使用 Codex Subagent 模式", "使用 Codex Tool 模式", "用 Codex 配合"),
-Antigravity switches into **Coordinator Mode** for that task chain:
+This skill activates **explicitly** when the user invokes Codex delegation
+(e.g., "让 Codex 干活", "使用 Codex Worker 模式", "使用 Codex Subagent 模式",
+"使用 Codex Tool 模式", "用 Codex 配合") **and automatically** via the plugin's
+`rules/AGENTS.md` complexity routing rule when a task is non-trivial (>= 3
+files, cross-module investigation, edit-test-fix loop, parallelizable
+sub-tasks, or heavy review/runtime diagnostics).
+
+Simple Q&A, 1–2 file quick edits, human-facing prose, and tasks where the user
+opts out of Codex remain directly on Antigravity. Once activated, Antigravity
+operates in **Coordinator Mode** for that task chain:
 
 - **Antigravity acts as the coordinator / middle-level lead**: focus exclusively
   on **task decomposition, dispatching, verification, and reporting** — do not
