@@ -1,7 +1,7 @@
 {
   "name": "codex-worker",
   "displayName": "Codex Worker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Orchestrate local OpenAI Codex sessions as Antigravity workers and subagents via codex app-server with automatic project, model, reasoning effort, worktree, permission, and persistence control.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
