@@ -54,19 +54,19 @@ for raw in sys.stdin:
     elif method == "initialized":
         continue
     elif method == "model/list":
-        emit({"id": req_id, "result": {"data": [{"id": "gpt-6.2-astra", "defaultReasoningEffort": "low", "supportedReasoningEfforts": [{"reasoningEffort": "low"}, {"reasoningEffort": "high"}], "serviceTiers": [{"id": "priority", "name": "Fast", "description": "2x speed"}]}]}})
+        emit({"id": req_id, "result": {"data": [{"id": "mock-codex-model", "defaultReasoningEffort": "low", "supportedReasoningEfforts": [{"reasoningEffort": "low"}, {"reasoningEffort": "high"}], "serviceTiers": [{"id": "priority", "name": "Fast", "description": "2x speed"}]}]}})
     elif method == "project/list":
         emit({"id": req_id, "result": {"data": [{"id": "proj_demo", "name": "Demo", "roots": [params.get("root_hint") or "/tmp/demo_repo"]}]}})
     elif method == "thread/start":
         thread_seq += 1
         new_tid = "th_123" if thread_seq == 1 else f"th_{122 + thread_seq}"
-        emit({"id": req_id, "result": {"thread": {"id": new_tid}, "model": params.get("model") or "gpt-6.2-astra", "reasoningEffort": (params.get("config") or {}).get("model_reasoning_effort") or "low", "serviceTier": params.get("serviceTier"), "cwd": params.get("cwd")}})
+        emit({"id": req_id, "result": {"thread": {"id": new_tid}, "model": params.get("model") or "mock-codex-model", "reasoningEffort": (params.get("config") or {}).get("model_reasoning_effort") or "low", "serviceTier": params.get("serviceTier"), "cwd": params.get("cwd")}})
     elif method == "thread/settings/update":
         emit({"id": req_id, "result": {}})
     elif method == "thread/name/set":
         emit({"id": req_id, "result": {}})
     elif method == "thread/fork":
-        emit({"id": req_id, "result": {"thread": {"id": "th_fork_456"}, "model": params.get("model") or "gpt-6.2-astra", "reasoningEffort": (params.get("config") or {}).get("model_reasoning_effort") or "medium", "cwd": params.get("cwd") or "/tmp"}})
+        emit({"id": req_id, "result": {"thread": {"id": "th_fork_456"}, "model": params.get("model") or "mock-codex-model", "reasoningEffort": (params.get("config") or {}).get("model_reasoning_effort") or "medium", "cwd": params.get("cwd") or "/tmp"}})
     elif method == "thread/read":
         emit({"id": req_id, "result": {"thread": {"id": params.get("threadId"), "turns": []}}})
     elif method == "thread/list":
@@ -219,7 +219,7 @@ class TestMcpRouterAndClient(unittest.TestCase):
             {
                 "cwd": str(self.tmp_path),
                 "prompt": "Implement feature A",
-                "model": "gpt-6.2-astra",
+                "model": "mock-codex-model",
                 "effort": "high",
                 "sandbox": "workspace-write",
                 "approval_policy": "never",
